@@ -10,7 +10,7 @@ import { Password } from 'primereact/password';
 * @function Input
 **/
 
-const Input = (props) => {
+const Input = ({errorMsg, groupText, ...props}) => {
 
   let input = null;
   switch(props.type){
@@ -50,7 +50,7 @@ const Input = (props) => {
     case 'text-group':
       input = <div className="p-inputgroup flex-1">
                   <span className="p-inputgroup-addon">
-                      {props.groupText}
+                      {groupText}
                   </span>
                   <InputText name={props.name} value={props.value} id={props.name}
                   onChange={(e) => props.onChange(e)} className="p-inputtext-sm" {...props}/>
@@ -90,7 +90,7 @@ const Input = (props) => {
     </label>}
     {input}
     <div className="text-danger">
-      {props.errorMsg}
+      {errorMsg}
     </div>
   </div>
   </>;

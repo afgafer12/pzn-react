@@ -6,7 +6,6 @@ import Form from 'react-bootstrap/Form';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
-// import { labelConfigs as lbl } from "../util/LabelConfigs.js";
 import { Sidebar } from 'primereact/sidebar';
 import { useLocalStorage } from 'react-use';
 import { Dropdown } from 'react-bootstrap';
@@ -21,7 +20,7 @@ export default function DashboardLayout() {
   
 
   let navBar = <>
-    <Navbar expand="lg" className={`${lbl.navBar.class} ${lbl.app.bgPrimary}`} data-bs-theme="dark" sticky="top">
+    <Navbar expand="lg" className={`${lbl.navBar.class} ${lbl.app.bgPrimary}`} data-bs-theme={lbl.navbar} sticky="top">
       <Container fluid>
         <button type="button" onClick={() => setVisible(true)} className="navbar-toggler-side-bar mx-1" style={{visibility: "visible"}}>
           <span className="navbar-toggler-icon"></span>
@@ -88,8 +87,8 @@ export default function DashboardLayout() {
             <Link to="/keranjang/form" className={'btn btn-light text-nowrap me-1 rounded-circlex'}>
               <i className={lbl.cart.icon+``}></i>
             </Link>
-            {/* {JSON.stringify(token)} */}
-            {/* {JSON.stringify(user)} */}
+            {/* {JSON.stringify(token)}
+            {JSON.stringify(user)} */}
             { !isLogin && <Link to="/login" className={'btn btn-light btn-sm text-nowrap me-1 '}>
               <i className={lbl.signIn.icon+``}></i>
               Sign In
@@ -119,7 +118,7 @@ export default function DashboardLayout() {
     </Navbar>
 
     <hr className="m-0"/>
-    <div className={lbl.app.bgPrimary} style={{height: '12px'}}></div>
+    <div className={lbl.navBar.barBottom} style={{height: '12px'}}></div>
     {/* <button className="btn btn-primary m-1 btn-sm" onClick={() => setVisible(true)} style={{position: "fixed", top: "72px", zIndex: 1}}>
       <i className="pi pi-arrow-right"></i>
     </button> */}
@@ -202,14 +201,12 @@ export default function DashboardLayout() {
       <header className='sticky-top'>
         {navBar}
       </header>
-        {/* {navBar} */}
-        {/* {navBarOld} */}
       <main>
-        <button className="btn btn-primary m-1 btn-sm" onClick={() => setVisible(true)} style={{position: "fixed", top: "72px", zIndex: 1}}>
+        {/* <button className="btn btn-primary m-1 btn-sm" onClick={() => setVisible(true)} style={{position: "fixed", top: "72px", zIndex: 1}}>
           <i className="pi pi-arrow-right"></i>
         </button>
         <br/>
-        <div className="mb-3"></div>
+        <div className="mb-3"></div> */}
         <div className="wrap-outlet container p-1" style={{minHeight: '480px'}}>
           <LoadingProvider>
           <Outlet/>
