@@ -36,6 +36,7 @@ import ProdukCatalog from './components/Produk/ProdukCatalog.jsx';
 import ProdukDetilSelected from './components/Produk/ProdukDetilSelected.jsx';
 import KeranjangForm from './components/Keranjang/KeranjangForm.jsx';
 import AuthProtectedRoute from './util/AuthProtectedRoute.jsx';
+import BayarForm from './components/Bayar/BayarForm.jsx';
 
 createRoot(document.getElementById('root')).render(
   // <StrictMode>
@@ -91,6 +92,9 @@ createRoot(document.getElementById('root')).render(
           </Route>
           <Route path="keranjang">
             <Route path="form" element={<KeranjangForm/>}/>
+          </Route>
+          <Route path="bayar">
+            <Route path="form" element={<BayarForm/>}/>
           </Route>
 
         </Route>

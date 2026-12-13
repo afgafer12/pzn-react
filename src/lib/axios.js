@@ -22,7 +22,7 @@ axiosIntance.interceptors.request.use((config) => {
 axiosIntance.interceptors.response.use((res) => {
     return res;
 }, (error) => {
-    console.log(error.response.data);
+    console.log(error.response?.data);
     // if (error.response?.status === 401) {
     //   window.location.href = "/login";
     // }

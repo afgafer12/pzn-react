@@ -20,6 +20,7 @@ export default function JualList() {
 
   const entitas = 'Penjualan';
   const [jualId, setJualId] = useState("");
+  const [bayarId, setBayarId] = useState("");
   const [jualList, setJualList] = useState([]);
   const [reload, setReload] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -71,14 +72,15 @@ export default function JualList() {
   useEffectOnce(() => {
   })
 
-  const buttonAksi = (produk) => {
+  const buttonAksi = (jual) => {
     return  <>
-            <Link to={`/jual/${produk.id}/edit`} target="_blank" className={lbl.edit.btnIcon+` btn-smx me-1`}>
+            <Link to={`/jual/${jual.id}/edit`} target="_blank" className={lbl.edit.btnIcon+` btn-smx me-1`}>
               <i className={`${lbl.edit.icon} me-1`}></i>
             </Link>
-            <Button label="Show" variant={lbl.view.btnIconVrnt} className={` btn-smx me-1`} onClick={() => {setVisible(true); setJualId(produk.id)}}>
+            <Button label="Show" variant={lbl.view.btnIconVrnt} className={` btn-smx me-1`} onClick={() => {setVisible(true); setJualId(jual.id)}}>
               <i className={`${lbl.view.icon} me-1`}></i>
             </Button>
+            {jual.id}
             </>;
   };
 
@@ -105,33 +107,30 @@ export default function JualList() {
         >
             <Column header="No." body={(data, options) => options.rowIndex + 1 + `.`}></Column>
             <Column field="created_at" header="created_at" body={(rowData) => new Date(rowData.created_at)?.toLocaleString()}></Column>
-            {/* <Column field="created_at" header="created_at" body={(rowData) => rowData.created_at.toLocaleDateString("id-ID")}></Column> */}
-            <Column field="no_trans" header="no_trans"></Column>
+            {/* <Column field="created_at" header="created_at" body={(rowData) => rowData.created_at?.toLocaleDateString("id-ID")}></Column> */}
+            <Column field="no_jual" header="no_jual"></Column>
             {/* <Column field="user_id" header="user_id"></Column> */}
             <Column field="user.nama" header="user_id"></Column>
-            {/* <Column field="status_id" header="status_id"></Column> */}
             <Column field="status.label" header="status_id"></Column>
-            {/* <Column field="bayar_metode_id" header="bayar_metode_id"></Column> */}
-            <Column field="bayar_metode.label" header="bayar_metode_id"></Column>
-            <Column field="total" header="total" body={(rowData) => formatNumber(rowData.total)}></Column>
-            <Column field="tgl_bayar" header="tgl_bayar"></Column>
-            {/* <Column header="aksi" body={buttonAksi}></Column> */}
-            <Column header="aksi" body={(produk) => {
+            <Column field="bayar.bayar_metode.label" header="bayar_metode_id"></Column>
+            <Column field="total" header="total" body={(rowData) => formatNumber(rowData.total_tagihan)}></Column>
+            <Column field="bayar.waktu_bayar" header="tgl_bayar"></Column>
+            <Column header="aksi" body={(jual) => {
+              const isBtnBayar = jual.bayar?.metode_bayar_id == 2;
               return <>
-                <button type="button" className={lbl.action.btn+` me-1`} onClick={() => {setBayarDialogShow(true)}}>
-                  {/* <i className={`${lbl.delete.icon}`}></i> */}
+                {isBtnBayar && <button type="button" className={lbl.action.btn+` me-1`} onClick={() => {setBayarDialogShow(true); setBayarId(jual.bayar.id)}}>
                   {lbl.pay.lbl}
-                </button>
-                <Link to={`/jual/${produk.id}/edit`} target="_blank" className={lbl.edit.btnIcon+`btn-smx me-1`}>
+                </button>}
+                <Link to={`/jual/${jual.id}/edit`} target="_blank" className={lbl.edit.btnIcon+`btn-smx me-1`}>
                   <i className={`${lbl.edit.icon} me-1`}></i>
                 </Link>
-                {/* <button type="button" className={lbl.edit.btnIcon+` me-1`} onClick={() => {setVisible(true); setJualId(produk.id)}}>
+                {/* <button type="button" className={lbl.edit.btnIcon+` me-1`} onClick={() => {setVisible(true); setJualId(jual.id)}}>
                   <i className={`${lbl.edit.icon}`}></i>
                 </button> */}
-                <Button label="Show" variant={lbl.view.btnIconVrnt} className={`btn-smx me-1`} onClick={() => {setVisible(true); setJualId(produk.id)}}>
+                <Button label="Show" variant={lbl.view.btnIconVrnt} className={`btn-smx me-1`} onClick={() => {setVisible(true); setJualId(jual.id)}}>
                   <i className={`${lbl.view.icon}`}></i>
                 </Button>
-                <button type="button" className={lbl.delete.btnIcon+` me-1`} onClick={() => {deleteProduk(produk.id)}}>
+                <button type="button" className={lbl.delete.btnIcon+` me-1`} onClick={() => {deleteProduk(jual.id)}}>
                   <i className={`${lbl.delete.icon}`}></i>
                 </button>
               </>
@@ -148,7 +147,8 @@ export default function JualList() {
       <JualForm id={jualId} onSubmit={handleSubmitProduk} wrapper={'none'}/>
     </Dialog>
     <Dialog header={lbl.payment.lbl} visible={bayarDialogShow} onHide={() => { if (!bayarDialogShow) return; setBayarDialogShow(false); }}>
-      <BayarForm wrapper={'none'}/>
+      <BayarForm id={bayarId} wrapper={'none'}/>
+      {bayarId}
     </Dialog>
   </>
 }

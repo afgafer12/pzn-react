@@ -18,6 +18,11 @@ export default function KeranjangForm(props) {
     "total" : null,
     "keranjang_produk" : [],
     "created_at" : null,
+    "metode_bayar_id": 1,
+    // "img_bayar": "",
+    // "status_id": 1,
+    // "nilai_bayar": 0,
+    // "deskripsi": "",
   });
 
   async function fetchKeranjangDetil() {
@@ -27,10 +32,17 @@ export default function KeranjangForm(props) {
         const responseBody = response.data;
         const data = responseBody.data;
         setKeranjang(responseBody.data);
-        console.log(responseBody.data);
-        console.log('keranjang_produk');
-        console.log(keranjang.keranjang_produk);
-        console.log(keranjang);
+        setKeranjang(draft => {
+          draft.metode_bayar_id = 2;
+          // draft.img_bayar = "";
+          // draft.status_id = 1;
+          // draft.nilai_bayar = 0;
+          // draft.deskripsi = "";
+        });
+        // console.log(responseBody.data);
+        // console.log('keranjang_produk');
+        // console.log(keranjang.keranjang_produk);
+        // console.log(keranjang);
         data.keranjang_produk.forEach((v,k) => {
           setKeranjang(draft => {
             draft.keranjang_produk[k]['harga'] = v.produk_varian.harga_jual;  
@@ -43,8 +55,6 @@ export default function KeranjangForm(props) {
     } catch(err) {
       setKeranjang({});
       console.log(err);
-      // const msg = err.response?.data?.message; 
-      // alertError(msg);
     }
   }
 
@@ -55,12 +65,6 @@ export default function KeranjangForm(props) {
   };
 
   const handleKeranjangProduk = (index, e) => {
-    // setKeranjang((prev) => ({
-    //   ...keranjang,
-    //   keranjang_produk: prev?.keranjang_produk?.map((variant, i) =>
-    //     i === index ? { ...variant, [e.target.name]: e.target.value } : variant
-    //   ),
-    // }));
     setKeranjang(draft => {
       draft.keranjang_produk[index][e.target.name] = e.target.value;  
     });
@@ -99,8 +103,16 @@ export default function KeranjangForm(props) {
       "total_bayar" : 0,
       "bayar_metode_id" : 1,
       "deskripsi" : "",
-      "jual_produk" : []
+      "jual_produk" : [],
+      "bayar" : {
+        "metode_bayar_id": keranjang.metode_bayar_id,
+        // "img_bayar": keranjang.img_bayar,
+        // "status_id": keranjang.status_id,
+        // "nilai_bayar": keranjang.nilai_bayar,
+        // "deskripsi": keranjang.deskripsi,
+      }
     };
+    
     keranjang.keranjang_produk?.forEach(produk => {
       payload.jual_produk.push({
         "produk_varian_id": produk.produk_varian_id,
@@ -121,8 +133,6 @@ export default function KeranjangForm(props) {
       }
     }catch(error){
       console.log(error);
-      // keranjang.keranjang_produk = [];
-      // const msg = error.response?.data?.message; 
       const msg = error.response?.data?.message ?? error; 
       await alertError(msg);
     }
@@ -152,8 +162,14 @@ export default function KeranjangForm(props) {
         <form onSubmit={handleSubmit}>
           <div className="row">
             <div className="col-12">
-              <Card className="mt-3">
-                <Card.Body>
+              <div className="card mt-3">
+                <div className="card-header">
+                  <div className={'card-title h5 '+lbl.app.textPrimary}>
+                    <i className={lbl.cart.icon+' me-2'}></i>
+                    Keranjang
+                  </div>
+                </div>
+                <div className="card-body">
                   <div className="table-responsive">
                     <table className={`${lbl.table.class} mt-3`}>
                       <thead>
@@ -240,59 +256,49 @@ export default function KeranjangForm(props) {
                           </td>
                           <td></td>
                         </tr>
-                        <tr>
-                          <td colSpan={6} className={''}></td>
-                          <td className={'fw-bold'}>
-                            Status
-                          </td>
-                          <td>
-                              <Input type="number" name="total" label=""
-                                value={keranjang?.total ?? ''} onChange={handleChange} 
-                              />
-                          </td>
-                          <td></td>
-                        </tr>
-                        <tr>
-                          <td colSpan={6} className={''}></td>
-                          <td className={'fw-bold'}>
-                            Bayar Metode
-                          </td>
-                          <td>
-                              <Input type="number" name="total" label=""
-                                value={keranjang?.total ?? ''} onChange={handleChange} 
-                              />
-                          </td>
-                          <td></td>
-                        </tr>
-                        <tr>
-                          <td colSpan={6} className={''}></td>
-                          <td className={'fw-bold'}>
-                            Total Bayar
-                          </td>
-                          <td>
-                              <Input type="number" name="total" label=""
-                                value={keranjang?.total ?? ''} onChange={handleChange} 
-                              />
-                          </td>
-                          <td></td>
-                        </tr>
-                        <tr>
-                          <td colSpan={6} className={''}></td>
-                          <td className={'fw-bold'}>
-                            Bukti Bayar
-                          </td>
-                          <td>
-                              <Input type="number" name="total" label=""
-                                value={keranjang?.total ?? ''} onChange={handleChange} 
-                              />
-                          </td>
-                          <td></td>
-                        </tr>
                       </tbody>
                     </table>
                   </div>
-                </Card.Body>
-              </Card>
+                </div>
+              </div>
+              {/* end card */}
+              <div className="card mt-3">
+                <div className="card-header">
+                  <div className={'card-title h5 '+lbl.app.textPrimary}>
+                    <i className={lbl.pay.icon+' me-2'}></i>
+                    Pembayaran
+                  </div>
+                </div>
+                <div className="card-body">
+                  <div className="row">
+                    <div className="col-md-6">
+                      <Input type="number" name="metode_bayar_id" label="Bayar Metode"
+                        value={keranjang?.metode_bayar_id ?? ''} onChange={handleChange}/>
+                    </div>
+                    {/* <div className="col-md">
+                      <Input type="number" name="img_bayar" label="Bukti Bayar"
+                        value={keranjang?.img_bayar ?? ''} onChange={handleChange}/>
+                    </div> */}
+                    {/* <div className="col-12"></div> */}
+                    {/* <div className="col-md">
+                      <Input type="number" name="status_id" label="Status"
+                        value={keranjang?.status_id ?? ''} onChange={handleChange}/>
+                    </div> */}
+                    {/* <div className="col-12"></div> */}
+                    {/* {keranjang?.metode_bayar_id == 1 && <div className="col-md">
+                      <Input type="number" name="nilai_bayar" label="Total Bayar"
+                        value={keranjang?.nilai_bayar ?? ''} onChange={handleChange} disabled/>
+                    </div>} */}
+                    {/* <div className="col-12"></div> */}
+                    {/* <div className="col-md-6">
+                      <Input type="textarea" name="deskripsi" label="Deskripsi"
+                        value={keranjang?.deskripsi ?? ''} onChange={handleChange}/>
+                    </div> */}
+                  </div>
+
+                </div>
+              </div>
+              {/* end card */}
             </div>
           </div>
           <div className="row justify-content-end mt-3 g-1">
@@ -319,7 +325,6 @@ export default function KeranjangForm(props) {
         {lbl.keranjang.lbl}
       </Card.Header> */}
       <Card.Body>
-        <Card.Title>{lbl.cart.lbl}</Card.Title>
         {formKeranjang}
       </Card.Body>
     </Card>

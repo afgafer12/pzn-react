@@ -29,6 +29,7 @@ const labelConfigs2 = {
     btn: `btn btn-${configs.bg.colorName} w-100 fw-boldx `,
     // icon: "fa fa-save",
     icon: "fa fa-save",
+    // icon: "fa fa-check",
   }, 
   save: {
     lbl: "Simpan",
@@ -125,6 +126,7 @@ const labelConfigs2 = {
     lbl: "Penjualan",
   },
   pay:{ 
+    icon: "fa fa-money",
     lbl: "Bayar",
   },
   payment:{ 
@@ -135,7 +137,11 @@ const labelConfigs2 = {
     icon: "fa fa-cart-plus",
   },
   order: {
-    lbl: "Bayar",
+    lbl: "Jual",
+    icon: "fa fa-money",
+  },
+  sell: {
+    lbl: "Jual",
     icon: "fa fa-money",
   },
 
